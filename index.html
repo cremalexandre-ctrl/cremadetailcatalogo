@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Crema Detail - Tabela de Preços</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: linear-gradient(135deg, #1f1f1f 0%, #141414 100%);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+            border: 1px solid #2a2a2a;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af37 0%, #f4e4b8 50%, #d4af37 100%);
+        }
+        
+        .header { text-align: center; margin-bottom: 50px; }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            font-weight: 900;
+            letter-spacing: 15px;
+            font-style: italic;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4b8 30%, #fff 50%, #f4e4b8 70%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            animation: shine 4s linear infinite;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+        }
+        
+        @keyframes shine { to { background-position: 200% center; } }
+        
+        .tagline {
+            font-size: 1.2em;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: #f4e4b8;
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        
+        .subtitle { font-size: 0.95em; color: #999; font-weight: 300; letter-spacing: 1px; }
+        
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #d4af37 50%, transparent 100%);
+            margin: 30px auto;
+        }
+        
+        .how-it-works {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.03) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 35px 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .how-it-works-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #d4af37;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .how-it-works-text { color: #b0b0b0; font-size: 1.05em; line-height: 1.8; margin-bottom: 25px; }
+        .how-it-works-text strong { color: #d4af37; font-weight: 600; }
+        
+        .how-it-works-example {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #d4af37;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            color: #999;
+            line-height: 1.6;
+            text-align: left;
+        }
+        
+        .how-it-works-example strong { color: #d4af37; display: block; margin-bottom: 8px; font-size: 1.05em; }
+        .example-total { color: #d4af37; font-weight: 700; font-size: 1.1em; }
+        
+        .price-table { margin-top: 40px; }
+        .table-section { margin-bottom: 40px; }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #d4af37;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        thead { background: linear-gradient(135deg, #252525 0%, #1a1a1a 100%); }
+        
+        th {
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85em;
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+        }
+        
+        th:first-child { border-radius: 10px 0 0 0; }
+        th:last-child { border-radius: 0 10px 0 0; text-align: right; }
+        
+        tbody tr { background: rgba(255, 255, 255, 0.02); transition: all 0.3s ease; }
+        tbody tr:hover { background: rgba(212, 175, 55, 0.05); transform: translateX(5px); }
+        
+        td { padding: 20px; border-bottom: 1px solid #2a2a2a; color: #b0b0b0; }
+        tbody tr:last-child td { border-bottom: none; }
+        
+        .service-name { font-weight: 600; color: #ffffff; font-size: 1.05em; }
+        .service-description { font-size: 0.85em; color: #888; margin-top: 5px; line-height: 1.4; }
+        .price { text-align: right; font-size: 1.4em; font-weight: 700; color: #d4af37; white-space: nowrap; }
+        .time { text-align: right; font-size: 0.8em; color: #666; font-style: italic; }
+        
+        .badge-popular {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4b8 100%);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.7em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        
+        .quiz-section { margin: 60px 0; }
+        .quiz-header { text-align: center; margin-bottom: 40px; }
+        
+        .quiz-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            color: #d4af37;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+        
+        .quiz-subtitle { color: #999; font-size: 1.05em; }
+        .quiz-container { position: relative; min-height: 400px; }
+        .quiz-question { display: none; animation: fadeIn 0.5s ease; }
+        .quiz-question.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .question-title { font-size: 1.5em; color: #ffffff; text-align: center; margin-bottom: 30px; font-weight: 600; }
+        .quiz-options { display: flex; flex-direction: column; gap: 15px; max-width: 600px; margin: 0 auto; }
+        
+        .quiz-option {
+            background: linear-gradient(135deg, #252525 0%, #1a1a1a 100%);
+            border: 2px solid #2a2a2a;
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        
+        .quiz-option:hover { border-color: #d4af37; transform: translateX(10px); box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2); }
+        .option-bullet { width: 12px; height: 12px; border-radius: 50%; background: #d4af37; flex-shrink: 0; }
+        .option-text { flex: 1; }
+        .option-text strong { display: block; color: #ffffff; font-size: 1.2em; margin-bottom: 5px; }
+        .option-text span { color: #888; font-size: 0.9em; }
+        
+        .quiz-result { display: none; text-align: center; animation: fadeIn 0.5s ease; }
+        .quiz-result.active { display: block; }
+        .result-title { font-size: 1.5em; color: #d4af37; margin-bottom: 30px; font-weight: 600; }
+        .result-services { margin-bottom: 30px; }
+        
+        .result-service-item {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .result-service-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #d4af37;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .result-service-description { color: #b0b0b0; font-size: 0.95em; line-height: 1.6; margin-bottom: 15px; }
+        .result-service-price { font-size: 1.3em; color: #d4af37; font-weight: 700; }
+        
+        .result-total {
+            font-size: 2.2em;
+            color: #ffffff;
+            font-weight: 700;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+        }
+        
+        .result-total-label { font-size: 0.5em; color: #888; display: block; margin-bottom: 10px; }
+        
+        .result-button {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            margin-right: 15px;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .result-button:hover { background: #d4af37; color: #000; transform: translateY(-2px); }
+        
+        .result-whatsapp {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4b8 100%);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .result-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4); }
+        
+        .footer { margin-top: 50px; text-align: center; padding-top: 30px; border-top: 1px solid #2a2a2a; }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            font-weight: 900;
+            letter-spacing: 12px;
+            font-style: italic;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4b8 30%, #fff 50%, #f4e4b8 70%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            animation: shine 4s linear infinite;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+        }
+        
+        .footer-tagline {
+            font-size: 1em;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: #f4e4b8;
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+        
+        .contact-info { color: #999; font-size: 0.9em; margin-bottom: 20px; }
+        
+        .contact-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4b8 100%);
+            color: #000;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            margin-top: 10px;
+        }
+        
+        .contact-button:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5); }
+        
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .container { padding: 30px 20px; border-radius: 20px; }
+            .logo { font-size: 2.5em; letter-spacing: 8px; }
+            .tagline { font-size: 1em; letter-spacing: 6px; }
+            .section-title { font-size: 1.4em; }
+            table { font-size: 0.9em; }
+            th, td { padding: 12px 10px; }
+            .service-name { font-size: 1em; }
+            .price { font-size: 1.2em; }
+            .badge-popular { display: block; margin: 8px 0 0 0; width: fit-content; }
+            .how-it-works { padding: 25px 20px; }
+            .quiz-title { font-size: 1.6em; }
+            .question-title { font-size: 1.2em; }
+            .quiz-option { padding: 20px; gap: 15px; }
+            .result-service-name { font-size: 1.4em; }
+            .result-total { font-size: 1.8em; }
+            .result-button, .result-whatsapp { display: block; margin: 10px auto; width: 100%; max-width: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">CREMA DETAIL</div>
+            <div class="subtitle">Detalhamento e Polimento Automotivo</div>
+            <div class="divider"></div>
+        </div>
+
+        <div class="how-it-works">
+            <h3 class="how-it-works-title">Como Funciona</h3>
+            <p class="how-it-works-text">
+                Todos os serviços começam com a <strong>Lavagem Detalhada Completa</strong> (R$ 150) como base obrigatória. A partir dela, você pode adicionar os tratamentos externos e/ou internos opcionais de acordo com a necessidade e condição do seu veículo. Monte o combo perfeito para o seu carro!
+            </p>
+            <div class="how-it-works-example">
+                <strong>Exemplo:</strong> Lavagem Completa (R$ 150) + Proteção Avançada + Polimento (R$ 650) + Proteção Premium Interna (R$ 180) = <span class="example-total">R$ 980</span>
+            </div>
+        </div>
+
+        <div class="divider" style="margin: 50px auto;"></div>
+
+        <div class="price-table">
+            <div class="table-section">
+                <h2 class="section-title">Lavagem Base</h2>
+                <table>
+                    <thead><tr><th>Serviço</th><th>Tempo</th><th>Valor</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="service-name">Lavagem Detalhada Completa</div>
+                                <div class="service-description">Lavagem externa completa, limpeza de vidros, aspiração completa, limpeza de painéis e plásticos</div>
+                            </td>
+                            <td class="time">3-4h</td>
+                            <td class="price">R$ 150</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-section">
+                <h2 class="section-title">Tratamentos Externos (Opcionais)</h2>
+                <table>
+                    <thead><tr><th>Serviço</th><th>Tempo</th><th>Valor</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="service-name">Proteção Essencial</div>
+                                <div class="service-description">Descalcificação de pintura, proteção hidro-reativa (6 meses), revitalização básica dos plásticos externos (3 meses)</div>
+                            </td>
+                            <td class="time">+50min</td>
+                            <td class="price">R$ 120</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Proteção Avançada</div>
+                                <div class="service-description">Descontaminação completa (ferrosa + clay bar), selante premium (12 meses), revitalização premium dos plásticos (12 meses), cristalização dos vidros</div>
+                            </td>
+                            <td class="time">+2h</td>
+                            <td class="price">R$ 280</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Proteção Avançada + Polimento One Step<span class="badge-popular">MAIS PROCURADO</span></div>
+                                <div class="service-description">Todos os benefícios da Avançada + polimento de uma etapa, remoção de riscos leves, recuperação de brilho</div>
+                            </td>
+                            <td class="time">+4h</td>
+                            <td class="price">R$ 650</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Restauração de Farol</div>
+                                <div class="service-description">Lixamento, polimento e vitrificação das lentes do farol com até 12 meses de proteção</div>
+                            </td>
+                            <td class="time">+1h30</td>
+                            <td class="price">R$ 300</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Vitrificação</div>
+                                <div class="service-description">Polimento personalizado (1 ou 2 etapas), vitrificação cerâmica (3 anos), vitrificação dos plásticos, cristalização dos vidros</div>
+                            </td>
+                            <td class="time">+6-8h</td>
+                            <td class="price">R$ 1.350</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-section">
+                <h2 class="section-title">Tratamentos Internos (Opcionais)</h2>
+                <table>
+                    <thead><tr><th>Serviço</th><th>Tempo</th><th>Valor</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="service-name">Proteção Básica</div>
+                                <div class="service-description">Proteção nos plásticos internos (4-6 meses)</div>
+                            </td>
+                            <td class="time">+30min</td>
+                            <td class="price">R$ 80</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Proteção Premium<span class="badge-popular">MAIS PROCURADO</span></div>
+                                <div class="service-description">Limpeza dos bancos (couro ou tecido), hidratação de couro, selante interno premium (12 meses)</div>
+                            </td>
+                            <td class="time">+1h30</td>
+                            <td class="price">R$ 180</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-name">Higienização Total</div>
+                                <div class="service-description">Tudo da Proteção Premium + oxissanitização, extração profunda de estofados, limpeza detalhada do forro do teto</div>
+                            </td>
+                            <td class="time">+3h</td>
+                            <td class="price">R$ 380</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-section">
+                <h2 class="section-title">Manutenção</h2>
+                <table>
+                    <thead><tr><th>Serviço</th><th>Tempo</th><th>Valor</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="service-name">Lavagem de Manutenção VIP</div>
+                                <div class="service-description">Disponível apenas para clientes que contrataram qualquer tratamento. Válido em até 45 dias após o serviço. Foco na manutenção das proteções aplicadas.</div>
+                            </td>
+                            <td class="time">2-3h</td>
+                            <td class="price">R$ 100</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="divider" style="margin: 60px auto;"></div>
+
+        <div class="quiz-section">
+            <div class="quiz-header">
+                <h2 class="quiz-title">Não Sabe Qual Escolher?</h2>
+                <p class="quiz-subtitle">Responda algumas perguntas e descubra o serviço ideal para seu veículo</p>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-question active" id="question-1">
+                    <h3 class="question-title">1. Qual a condição da pintura do seu veículo?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="selectAnswer(1, 'nova')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Nova/Impecável</strong>
+                                <span>Sem riscos visíveis, brilho perfeito</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(1, 'boa')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Boa Condição</strong>
+                                <span>Alguns riscos leves, brilho ainda presente</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(1, 'desgastada')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Desgastada</strong>
+                                <span>Muitos riscos, brilho opaco ou manchado</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="question-2">
+                    <h3 class="question-title">2. Como estão os faróis do seu veículo?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="selectAnswer(2, 'cristalinos')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Cristalinos</strong>
+                                <span>Transparentes e sem amarelamento</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(2, 'levemente-opacos')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Levemente Opacos</strong>
+                                <span>Começando a amarelar ou embaçar</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(2, 'muito-opacos')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Muito Opacos/Amarelados</strong>
+                                <span>Reduz significativamente a iluminação</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="question-3">
+                    <h3 class="question-title">3. Há quanto tempo não faz proteção externa?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="selectAnswer(3, 'recente')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Menos de 6 meses</strong>
+                                <span>Proteção ainda eficiente</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(3, 'tempo')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Mais de 6 meses</strong>
+                                <span>Proteção já perdeu efeito</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(3, 'nunca')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Nunca fiz ou há muito tempo</strong>
+                                <span>Primeira proteção profissional</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="question-4">
+                    <h3 class="question-title">4. Onde seu veículo fica estacionado normalmente?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="selectAnswer(4, 'garagem')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Garagem Coberta</strong>
+                                <span>Protegido do sol e chuva</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(4, 'misto')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Parte Garagem, Parte Rua</strong>
+                                <span>Às vezes exposto ao tempo</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(4, 'rua')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Sempre na Rua</strong>
+                                <span>Exposto a sol, chuva e intempéries</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="question-5">
+                    <h3 class="question-title">5. Como está o interior do seu veículo?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="selectAnswer(5, 'limpo')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Limpo e Conservado</strong>
+                                <span>Apenas precisa de limpeza básica</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(5, 'sujo')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Sujo ou Manchado</strong>
+                                <span>Bancos com manchas, odores leves</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(5, 'muito-sujo')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Muito Sujo</strong>
+                                <span>Manchas profundas, odores fortes</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="question-6">
+                    <h3 class="question-title">6. Qual seu objetivo principal?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="selectAnswer(6, 'apenas-limpar')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Apenas Limpar</strong>
+                                <span>Carro está ótimo, só precisa de limpeza</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(6, 'proteger')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Proteger</strong>
+                                <span>Manter ou adicionar proteção</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(6, 'melhorar')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Melhorar Aparência</strong>
+                                <span>Recuperar brilho e proteção</span>
+                            </div>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer(6, 'transformar')">
+                            <div class="option-bullet"></div>
+                            <div class="option-text">
+                                <strong>Transformação Completa</strong>
+                                <span>Deixar como zero km</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quiz-result" id="quiz-result">
+                    <h3 class="result-title">Recomendamos para você:</h3>
+                    <div class="result-services" id="result-services"></div>
+                    <div class="result-total" id="result-total"></div>
+                    <button class="result-button" onclick="resetQuiz()">Refazer Quiz</button>
+                    <a href="#" id="result-whatsapp-link" class="result-whatsapp" target="_blank">Agendar Serviço</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-logo">CREMA</div>
+            <div class="footer-tagline">DETAIL</div>
+            <div class="contact-info">Porto Alegre e Região Metropolitana • Atendimento Móvel</div>
+            <a href="https://wa.me/5551981300711?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Crema%20Detail" class="contact-button" target="_blank">Falar no WhatsApp</a>
+        </div>
+    </div>
+
+    <script>
+        let answers = {};
+        
+        function selectAnswer(q, a) {
+            answers[q] = a;
+            document.getElementById('question-' + q).classList.remove('active');
+            if (q < 6) {
+                setTimeout(() => document.getElementById('question-' + (q + 1)).classList.add('active'), 300);
+            } else {
+                setTimeout(() => showResult(), 300);
+            }
+        }
+        
+        function showResult() {
+            const result = calculateResult();
+            let html = '';
+            let total = 150;
+            
+            // Se for apenas lavagem
+            if (result.onlyWash) {
+                html = `<div class="result-service-item">
+                    <div class="result-service-name">Lavagem Detalhada Completa</div>
+                    <div class="result-service-description">Seu veículo está em excelente condição! Uma lavagem detalhada completa é tudo que você precisa no momento. Lavagem externa completa, limpeza de vidros, aspiração completa, limpeza de painéis e plásticos.</div>
+                    <div class="result-service-price">R$ 150</div>
+                </div>`;
+                
+                document.getElementById('result-services').innerHTML = html;
+                document.getElementById('result-total').innerHTML = 
+                    `<span class="result-total-label">Investimento Total</span>R$ 150`;
+                
+                let msg = 'Olá! Fiz o quiz e gostaria de agendar:\n\n✓ Lavagem Detalhada Completa (R$150)\n\nPodemos agendar?';
+                document.getElementById('result-whatsapp-link').href = 
+                    `https://wa.me/5551981300711?text=${encodeURIComponent(msg)}`;
+            } else {
+                // Serviços com adicionais
+                result.services.forEach(s => {
+                    html += `<div class="result-service-item">
+                        <div class="result-service-name">${s.name}</div>
+                        <div class="result-service-description">${s.description}</div>
+                        <div class="result-service-price">${s.price}</div>
+                    </div>`;
+                    total += s.value;
+                });
+                
+                document.getElementById('result-services').innerHTML = html;
+                document.getElementById('result-total').innerHTML = 
+                    `<span class="result-total-label">Investimento Total</span>R$ ${total}`;
+                
+                let msg = 'Olá! Fiz o quiz e gostaria de agendar:\n\n✓ Lavagem Detalhada Completa (R$150)\n';
+                result.services.forEach(s => msg += `✓ ${s.name} (R$${s.value})\n`);
+                msg += `\nTotal: R$${total}\n\nPodemos agendar?`;
+                
+                document.getElementById('result-whatsapp-link').href = 
+                    `https://wa.me/5551981300711?text=${encodeURIComponent(msg)}`;
+            }
+            
+            document.getElementById('quiz-result').classList.add('active');
+        }
+        
+        function calculateResult() {
+            const q1 = answers[1]; // condição da pintura
+            const q2 = answers[2]; // condição dos faróis
+            const q3 = answers[3]; // proteção anterior
+            const q4 = answers[4]; // exposição
+            const q5 = answers[5]; // condição interna
+            const q6 = answers[6]; // objetivo
+            
+            // SE OBJETIVO É APENAS LIMPAR + PINTURA NOVA + INTERIOR LIMPO + FARÓIS OK
+            if (q6 === 'apenas-limpar' && q1 === 'nova' && q5 === 'limpo' && q2 === 'cristalinos') {
+                return { onlyWash: true };
+            }
+            
+            let services = [];
+            
+            // TRATAMENTO EXTERNO
+            
+            // Vitrificação: pintura desgastada OU objetivo transformar
+            if (q1 === 'desgastada' || q6 === 'transformar') {
+                services.push({
+                    name: 'Vitrificação Externa',
+                    description: 'Transformação completa com polimento personalizado e vitrificação cerâmica de 3 anos. Ideal para recuperação profunda.',
+                    price: 'R$ 1.350',
+                    value: 1350
+                });
+            }
+            // Proteção Avançada + Polimento: pintura boa + quer melhorar
+            else if ((q1 === 'boa' && q6 === 'melhorar') || (q1 === 'nova' && q6 === 'melhorar')) {
+                services.push({
+                    name: 'Proteção Avançada + Polimento One Step',
+                    description: 'Recupera o brilho e remove riscos leves com polimento de uma etapa + proteção premium de 12 meses.',
+                    price: 'R$ 650',
+                    value: 650
+                });
+            }
+            // Proteção Avançada: exposição alta OU proteção antiga OU objetivo proteger
+            else if (q4 === 'rua' || q3 === 'nunca' || (q3 === 'tempo' && q6 === 'proteger')) {
+                services.push({
+                    name: 'Proteção Avançada Externa',
+                    description: 'Proteção profissional completa com descontaminação, selante premium de 12 meses e cristalização dos vidros.',
+                    price: 'R$ 280',
+                    value: 280
+                });
+            }
+            // Proteção Essencial: pintura nova/boa + garagem + proteção recente
+            else if ((q1 === 'nova' || q1 === 'boa') && q4 === 'garagem' && q3 === 'recente') {
+                services.push({
+                    name: 'Proteção Essencial Externa',
+                    description: 'Manutenção preventiva ideal para veículos bem cuidados. Proteção de 6 meses.',
+                    price: 'R$ 120',
+                    value: 120
+                });
+            }
+            // Padrão: Proteção Avançada
+            else {
+                services.push({
+                    name: 'Proteção Avançada Externa',
+                    description: 'Nossa opção mais equilibrada. Proteção completa com excelente durabilidade de 12 meses.',
+                    price: 'R$ 280',
+                    value: 280
+                });
+            }
+            
+            // RESTAURAÇÃO DE FAROL
+            // Se faróis opacos ou muito opacos
+            if (q2 === 'levemente-opacos' || q2 === 'muito-opacos') {
+                services.push({
+                    name: 'Restauração de Farol',
+                    description: 'Lixamento, polimento e vitrificação das lentes. Recupera a transparência e melhora significativamente a iluminação.',
+                    price: 'R$ 300',
+                    value: 300
+                });
+            }
+            
+            // TRATAMENTO INTERNO
+            
+            // Higienização Total: muito sujo OU (sujo + transformar)
+            if (q5 === 'muito-sujo' || (q5 === 'sujo' && q6 === 'transformar')) {
+                services.push({
+                    name: 'Higienização Total Interna',
+                    description: 'Limpeza profunda com oxissanitização para eliminar odores e bactérias, extração de estofados e proteção premium.',
+                    price: 'R$ 380',
+                    value: 380
+                });
+            }
+            // Proteção Premium: sujo OU objetivo melhorar/proteger
+            else if (q5 === 'sujo' || q6 === 'melhorar' || q6 === 'proteger') {
+                services.push({
+                    name: 'Proteção Premium Interna',
+                    description: 'Limpeza e hidratação dos bancos (couro ou tecido) com proteção de 12 meses nos plásticos internos.',
+                    price: 'R$ 180',
+                    value: 180
+                });
+            }
+            // Proteção Básica: limpo + apenas limpar
+            else if (q5 === 'limpo' && q6 === 'apenas-limpar') {
+                services.push({
+                    name: 'Proteção Básica Interna',
+                    description: 'Proteção preventiva dos plásticos internos. Ideal para manter o interior conservado.',
+                    price: 'R$ 80',
+                    value: 80
+                });
+            }
+            // Padrão: Proteção Premium (melhor custo-benefício)
+            else {
+                services.push({
+                    name: 'Proteção Premium Interna',
+                    description: 'Proteção completa e duradoura do interior com limpeza e tratamento dos bancos.',
+                    price: 'R$ 180',
+                    value: 180
+                });
+            }
+            
+            return { services };
+        }
+        
+        function resetQuiz() {
+            answers = {};
+            document.getElementById('quiz-result').classList.remove('active');
+            for (let i = 2; i <= 6; i++) document.getElementById('question-' + i).classList.remove('active');
+            document.getElementById('question-1').classList.add('active');
+            document.querySelector('.quiz-section').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
